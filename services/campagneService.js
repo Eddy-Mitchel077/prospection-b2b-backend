@@ -8,8 +8,8 @@ async function creerCampagne(criteres) {
 
   const result = await pool.query(
     `INSERT INTO campagne
-      (nom_campagne, secteur, pays, ville, nombre_employes_min, chiffre_affaires_min, score_min, roles_cibles)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      (nom_campagne, secteur, pays, ville, nombre_employes_min, chiffre_affaires_min, score_min, roles_cibles, id_offre)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      RETURNING *`,
     [
       nomCampagne,
@@ -20,6 +20,7 @@ async function creerCampagne(criteres) {
       criteres.chiffre_affaires_min,
       criteres.score_min,
       JSON.stringify(criteres.roles_cibles || []),
+      criteres.id_offre || null,
     ]
   );
   const campagne = result.rows[0];
@@ -30,4 +31,11 @@ async function creerCampagne(criteres) {
   return campagne;
 }
 
-module.exports = { creerCampagne };
+async function getAllCampagnes() {
+  const result = await pool.query(
+    'SELECT * FROM campagne ORDER BY id_campagne DESC'
+  );
+  return result.rows;
+}
+
+module.exports = { creerCampagne, getAllCampagnes };

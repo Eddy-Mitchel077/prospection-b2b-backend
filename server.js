@@ -10,13 +10,14 @@ const entrepriseRoutes = require('./routes/entrepriseRoutes');
 const prospectRoutes = require('./routes/prospectRoutes');
 const campagneRoutes = require('./routes/campagneRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
-
+const offreRoutes = require('./routes/offreRoutes');
 
 // Route de test pour vérifier la connexion à PostgreSQL
 app.use('/dashboard', dashboardRoutes);
 app.use('/campagnes', campagneRoutes);
 app.use('/prospects', prospectRoutes);
 app.use('/entreprises', entrepriseRoutes);
+app.use('/offres', offreRoutes);
 app.get('/health', async (req, res) => {
   try {
     const result = await pool.query('SELECT NOW()');

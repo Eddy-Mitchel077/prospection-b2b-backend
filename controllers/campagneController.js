@@ -10,4 +10,14 @@ async function lancerCampagne(req, res) {
   }
 }
 
-module.exports = { lancerCampagne };
+async function getCampagnes(req, res) {
+  try {
+    const campagnes = await campagneService.getAllCampagnes();
+    res.json(campagnes);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+}
+
+module.exports = { lancerCampagne, getCampagnes };

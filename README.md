@@ -14,15 +14,16 @@ Le backend déclenche le workflow n8n, qui orchestre ensuite le scraping, la qua
 3. `npm run dev`
 
 ## Routes disponibles
-
-| Méthode | Route | Description |
-|---|---|---|
-| GET | `/health` | Vérifie la connexion à la base de données |
-| GET | `/entreprises` | Liste des entreprises enregistrées |
-| GET | `/prospects` | Liste des prospects enregistrés |
-| POST | `/campagnes` | Crée une campagne et déclenche le workflow n8n |
-| GET | `/dashboard` | Statistiques agrégées (entreprises, prospects, emails envoyés) |
-
+Méthode	Route	Description
+GET	/health	Vérifie la connexion à la base de données
+GET	/entreprises	Liste des entreprises enregistrées
+GET	/prospects	Liste des prospects enregistrés, avec le nom de l’entreprise et le statut dans le pipeline
+PATCH	/prospects/:id/repondu	Marque un prospect comme ayant répondu : la relance est désactivée et le statut passe à « intéressé »
+POST	/campagnes	Crée une campagne et déclenche le workflow n8n
+GET	/campagnes	Historique des campagnes
+GET	/offres	Liste des offres commerciales
+POST	/offres	Crée une offre commerciale
+GET	/dashboard	Statistiques agrégées (entreprises, prospects, emails envoyés, campagnes, taux d’envoi)
 ## Structure du projet
 
 - `server.js` — point d'entrée de l'application
@@ -34,4 +35,8 @@ Le backend déclenche le workflow n8n, qui orchestre ensuite le scraping, la qua
 
 ## Tests
 
-`npm test`
+`npm test` lance les tests Jest et Supertest (deux scénarios fonctionnels :
+GET /dashboard et POST /campagnes).
+
+`npm test -- --coverage` affiche la couverture de code (55,75 % des instructions
+lors de la dernière mesure).
